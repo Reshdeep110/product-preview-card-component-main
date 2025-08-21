@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Preview Card</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Montserrat:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: hsl(30, 38%, 92%);
+      --white: hsl(0, 0%, 100%);
+      --very-dark-blue: hsl(212, 21%, 14%);
+      --dark-grayish-blue: hsl(228, 12%, 48%);
+      --green: hsl(158, 36%, 37%);
+      --green-hover: hsl(158, 36%, 27%);
+      --radius: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+      color: var(--very-dark-blue);
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 700px;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: 0 20px 30px rgba(0, 0, 0, .06);
+    }
+
+    .card__media {
+      position: relative;
+      height: 100%;
+    }
+
+    .card__media picture,
+    .card__media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card__content {
+      padding: 2rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .eyebrow {
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--dark-grayish-blue);
+      font-size: .78rem;
+      margin-top: .25rem;
+    }
+
+    h1 {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1.05;
+      margin: 0 .25rem 0 0;
+    }
+
+    .desc {
+      color: var(--dark-grayish-blue);
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: .25rem;
+    }
+
+    .price {
+      font-family: "Fraunces", serif;
+      font-size: 2rem;
+      color: var(--green);
+    }
+
+    .old-price {
+      color: var(--dark-grayish-blue);
+      text-decoration: line-through;
+      font-size: .95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: .95rem 1rem;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .18s ease, transform .06s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:hover {
+      background: var(--green-hover);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 640px) {
+      .card {
+     
+        overflow: visible;
+        grid-template-columns: 1fr;
+      }
+
+      .card__media img {
+    height: auto;   
+    object-fit: contain; 
+  }
+
+      .card__content {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.85rem;
+      }
+
+      .price {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <article class="card" role="region" aria-label="Gabrielle Essence Eau De Parfum">
+    <div class="card__media">
+      <picture>
+        <source srcset="./images/image-product-mobile.jpg" media="(max-width:640px)">
+        <img src="./images/image-product-desktop.jpg" alt="Gabrielle Chanel perfume bottle with green leaves">
+      </picture>
+    </div>
+
+    <div class="card__content">
+      <p class="eyebrow">Perfume</p>
+
+      <h1>Gabrielle Essence Eau<br>De Parfum</h1>
+
+      <p class="desc">
+        A floral, solar and voluptuous interpretation composed by Olivier Polge,
+        Perfumer-Creator for the House of CHANEL.
+      </p>
+
+      <div class="price-row">
+        <span class="price">$149.99</span>
+        <span class="old-price">$169.99</span>
+      </div>
+
+      <button class="btn" type="button">
+        <svg viewBox="0 0 576 512" aria-hidden="true" focusable="false">
+          <path
+            d="M0 24C0 10.7 10.7 0 24 0H69.5c22 0 41.5 14.2 48.2 35.1L129 64H536c25.5 0 43.4 25 34.5 49.2l-58 160A48 48 0 0 1 467 304H194.6l5.7 32H488c13.3 0 24 10.7 24 24s-10.7 24-24 24H176.4a48 48 0 0 1-47.1-39.1L91.4 85.5A16 16 0 0 0 69.5 72H24C10.7 72 0 61.3 0 48V24zM208 416a40 40 0 1 1 0 80 40 40 0 0 1 0-80zm224 40a40 40 0 1 0 0-80 40 40 0 0 0 0 80z" />
+        </svg>
+        Add to Cart
+      </button>
+    </div>
+  </article>
+
+</body>
+
+</html>
